@@ -132,13 +132,53 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 #yes:hover{transform:translate(-50%,-52%)}
 .yay{font-family:var(--f-hand);font-size:2rem;color:var(--pink-deep);margin:0}
 footer{text-align:center;color:var(--muted);font-family:var(--f-hand);font-size:1.4rem}
-canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;height:100%}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+canvas#snow{position:fixed;inset:0;pointer-events:none;z-index:45;width:100%;height:100%}
+
+/* lock screen */
+.lock{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;place-items:center;overflow:auto;
+  background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:26px 26px;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  transition:opacity .6s}
+.lock.out{opacity:0;pointer-events:none}
+.lock-card{max-width:360px;width:100%;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.lock-cat svg{width:150px;height:auto;display:block}
+.lock h1{font-size:clamp(2.2rem,10vw,3rem);font-weight:800}
+.lock h1 span{color:var(--orange)}
+.lock input{width:100%;font:inherit;font-size:1.15rem;padding:14px 20px;border-radius:999px;border:2px solid var(--line);
+  background:var(--surface);color:var(--ink);text-align:center;outline:none}
+.lock input:focus{border-color:var(--pink-deep)}
+.lock .btn{width:100%;padding:14px 22px;font-size:1.05rem}
+.hint{min-height:1.7em;font-family:var(--f-hand);font-size:1.5rem;color:var(--pink-deep);margin:0;line-height:1.2}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* scratch card */
+.scratch{position:relative;border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);border:1px solid var(--line)}
+.prize{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px;min-height:200px;gap:6px;font-family:var(--f-hand);font-size:1.7rem;line-height:1.2}
+.prize-big{font-family:var(--f-display);font-weight:800;font-size:clamp(1.6rem,6vw,2.4rem);color:var(--pink-deep)}
+#sc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .7s}
+#sc.done{opacity:0;pointer-events:none}
+#sc:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
 </head>
 <body>
-<main>
+<div class="lock" id="lock">
+  <form class="lock-card" id="lockf" autocomplete="off">
+    <div class="lock-cat" id="lockcat"></div>
+    <p class="eyebrow">Вход только для одного человека</p>
+    <h1>Кто ты<span>?</span></h1>
+    <label for="pw" class="sr">Твой ответ</label>
+    <input id="pw" type="text" placeholder="твой ответ" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+    <button class="btn pink" type="submit">Войти</button>
+    <p class="hint" id="hint" aria-live="polite"></p>
+  </form>
+</div>
+
+<main id="app" hidden>
   <header class="hero">
     <div>
       <span class="hello">привет, солнце</span>
@@ -201,8 +241,21 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;heigh
     </div>
   </section>
 
+  <section aria-labelledby="s-h">
+    <div>
+      <p class="eyebrow">Сюрприз</p>
+      <h2 id="s-h">Сотри и посмотри</h2>
+    </div>
+    <div class="scratch">
+      <div class="prize"><span class="prize-big">Ты моя киса.</span><span>И да, я уже по тебе скучаю.</span></div>
+      <canvas id="sc" tabindex="0" aria-label="Скретч-слой: сотри пальцем или нажми Enter"></canvas>
+    </div>
+  </section>
+
   <footer>сделано с любовью и парой котиков</footer>
 </main>
+<canvas id="snow"></canvas>
+<canvas id="fx"></canvas>
 
 <div class="overlay" id="ov" hidden>
   <div class="letter" role="dialog" aria-modal="true" aria-labelledby="lt">
@@ -302,6 +355,92 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;heigh
   no.addEventListener("touchstart",flee,{passive:false});
   no.addEventListener("click",flee);
   no.addEventListener("focus",flee);
+  }
+
+  var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tok(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+
+  /* ---- lock screen ---- */
+  var lock=document.getElementById("lock"),app=document.getElementById("app");
+  document.getElementById("lockcat").innerHTML=document.querySelector(".catbtn svg").outerHTML;
+  function reveal(first){
+    app.hidden=false;initScratch();
+    if(first){lock.classList.add("out");setTimeout(function(){lock.hidden=true},650);setTimeout(burst,200);}
+    else lock.hidden=true;
+  }
+  try{if(localStorage.getItem("yana-ok")==="1")reveal(false)}catch(e){}
+  var hints=["Не-а. Подсказка: мяу","Ещё подсказка: так тебя называю я","Начинается на «К» и мурчит"],wrong=0;
+  document.getElementById("lockf").addEventListener("submit",function(e){
+    e.preventDefault();
+    var inp=document.getElementById("pw");
+    var v=inp.value.toLowerCase().replace(/ё/g,"е").replace(/[^a-zа-я]/g,"");
+    if(v.indexOf("кис")>-1||v.indexOf("kis")>-1){
+      try{localStorage.setItem("yana-ok","1")}catch(e){}
+      document.getElementById("hint").textContent="Привет, киса";
+      reveal(true);return;
+    }
+    document.getElementById("hint").textContent=hints[Math.min(wrong++,hints.length-1)];
+    var card=document.getElementById("lockf");card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
+    inp.select();
+  });
+
+  /* ---- snow: flakes & hearts ---- */
+  (function(){
+    if(reduced)return;
+    var c=document.getElementById("snow"),x=c.getContext("2d"),W,H,F=[];
+    var cols=[tok("--pink"),tok("--orange"),tok("--pink-deep"),tok("--grey")];
+    function size(){var d=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+    size();addEventListener("resize",size);
+    var N=Math.min(46,Math.round(innerWidth/11));
+    for(var i=0;i<N;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*4+2.5,vy:Math.random()*.6+.35,ph:Math.random()*6,
+      h:Math.random()<.3,c:cols[i%cols.length],a:Math.random()*.4+.45});
+    (function loop(t){
+      x.clearRect(0,0,W,H);
+      F.forEach(function(f){
+        f.y+=f.vy;f.ph+=.012;var fx=f.x+Math.sin(f.ph)*14;
+        if(f.y>H+10){f.y=-10;f.x=Math.random()*W}
+        x.globalAlpha=f.a;x.fillStyle=f.c;x.beginPath();
+        if(f.h){var s=f.r/6;x.save();x.translate(fx,f.y);x.moveTo(0,3*s);x.bezierCurveTo(-10*s,-4*s,-4*s,-12*s,0,-5*s);x.bezierCurveTo(4*s,-12*s,10*s,-4*s,0,3*s);x.fill();x.restore()}
+        else{x.arc(fx,f.y,f.r*.6,0,7);x.fill()}
+      });
+      x.globalAlpha=1;requestAnimationFrame(loop);
+    })();
+  })();
+
+  /* ---- scratch card ---- */
+  var scInit=false;
+  function initScratch(){
+    if(scInit)return;scInit=true;
+    var c=document.getElementById("sc"),x=c.getContext("2d"),done=false,down=false,last=null,moves=0;
+    var r=c.getBoundingClientRect(),d=window.devicePixelRatio||1,w=r.width,h=r.height;
+    c.width=w*d;c.height=h*d;x.scale(d,d);
+    function paint(){
+      x.globalCompositeOperation="source-over";
+      var g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,tok("--grey"));g.addColorStop(1,tok("--pink"));
+      x.fillStyle=g;x.fillRect(0,0,w,h);
+      x.fillStyle="rgba(255,255,255,.22)";
+      for(var i=0;i<16;i++){var px=(i*97)%w,py=(i*53+20)%h,s=1.4;
+        x.beginPath();x.ellipse(px,py+3*s,5*s,4*s,0,0,7);x.fill();
+        [[-5,-3],[-2,-7],[2,-7],[5,-3]].forEach(function(q){x.beginPath();x.arc(px+q[0]*s,py+q[1]*s,2*s,0,7);x.fill()});}
+      x.fillStyle="#fff";x.textAlign="center";x.font="700 34px Caveat, 'Comic Sans MS', cursive";
+      x.fillText("сотри пальцем",w/2,h/2+10);
+      x.globalCompositeOperation="destination-out";x.lineCap="round";x.lineJoin="round";x.lineWidth=42;
+    }
+    paint();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(!moves)paint()});
+    function pos(e){var b=c.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}}
+    function finish(){if(done)return;done=true;c.classList.add("done");burst()}
+    function check(){
+      var data=x.getImageData(0,0,c.width,c.height).data,clear=0,tot=0;
+      for(var i=3;i<data.length;i+=4*40){tot++;if(data[i]===0)clear++}
+      if(clear/tot>.5)finish();
+    }
+    c.addEventListener("pointerdown",function(e){down=true;last=pos(e);try{c.setPointerCapture(e.pointerId)}catch(_){}
+      x.beginPath();x.arc(last.x,last.y,21,0,7);x.fill();});
+    c.addEventListener("pointermove",function(e){if(!down||done)return;var p=pos(e);
+      x.beginPath();x.moveTo(last.x,last.y);x.lineTo(p.x,p.y);x.stroke();last=p;if(++moves%8===0)check();});
+    function up(){if(down){down=false;check()}}
+    c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+    c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();finish()}});
   }
 
   /* ---- confetti: hearts & paws ---- */
