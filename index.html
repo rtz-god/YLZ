@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Для Яны</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Nunito:wght@400;600;800&family=Caveat:wght@500;700&display=swap">
+<style>
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* Layout: one soft vertical story — hero cat, live counter, envelopes, reasons, date invite */
+:root{
+  --bg:#f7f1f3;          /* warm grey-pink paper */
+  --surface:#ffffff;
+  --ink:#3d3539;         /* soft grey-plum text */
+  --muted:#8a7f85;
+  --pink:#f2a7bf;
+  --pink-deep:#d9668c;
+  --pink-soft:#fbe1ea;
+  --orange:#f59a4a;
+  --grey:#b9b0b5;
+  --ginger:#f2954a;
+  --ginger-dark:#c9692a;
+  --line:#ead9df;
+  --shadow:0 10px 30px -14px rgba(160,70,105,.35);
+  --f-display:"Unbounded","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-hand:"Caveat","Segoe Print","Comic Sans MS",cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#231e21;--surface:#2f282c;--ink:#f3e9ee;--muted:#b3a5ad;
+  --pink:#f2a7bf;--pink-deep:#f58fb0;--pink-soft:#3d2c34;--orange:#ffab63;--grey:#6f656a;--line:#43373d;
+  --shadow:0 10px 30px -14px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#231e21;--surface:#2f282c;--ink:#f3e9ee;--muted:#b3a5ad;
+  --pink:#f2a7bf;--pink-deep:#f58fb0;--pink-soft:#3d2c34;--orange:#ffab63;--grey:#6f656a;--line:#43373d;
+  --shadow:0 10px 30px -14px rgba(0,0,0,.6);color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:26px 26px}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:72px;padding-block:40px 80px}
+h1,h2{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h2{font-size:clamp(1.35rem,4.5vw,1.9rem);font-weight:700}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:0 0 8px}
+section{display:flex;flex-direction:column;gap:20px}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px}
+.hero h1{font-size:clamp(2.6rem,11vw,5rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 .dot{color:var(--orange)}
+.hero p{margin:12px 0 0;max-width:30ch;color:var(--muted);font-size:1.05rem}
+.hello{font-family:var(--f-hand);font-size:1.7rem;color:var(--pink-deep);display:block;margin-bottom:4px}
+.catbtn{background:none;border:0;padding:0;position:relative;border-radius:50%}
+.catbtn svg{width:min(190px,36vw);height:auto;display:block}
+.bubble{position:absolute;top:-6px;left:-18px;background:var(--surface);border:2px solid var(--line);
+  border-radius:16px;padding:4px 12px;font-family:var(--f-hand);font-size:1.4rem;color:var(--pink-deep);
+  opacity:0;transform:translateY(6px) scale(.9);transition:.25s;pointer-events:none;box-shadow:var(--shadow)}
+.bubble.on{opacity:1;transform:none}
+.blink{animation:blink 4.5s infinite;transform-origin:center 58%;transform-box:fill-box}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.tail{animation:wag 2.4s ease-in-out infinite;transform-origin:20% 90%;transform-box:fill-box}
+@keyframes wag{50%{transform:rotate(14deg)}}
+
+/* counter */
+.counter{background:var(--surface);border-radius:28px;padding:28px clamp(18px,4vw,36px);box-shadow:var(--shadow);border:1px solid var(--line)}
+.since{color:var(--muted);margin:0}
+.since b{color:var(--ink)}
+.units{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.unit{background:var(--pink-soft);border-radius:18px;padding:14px 6px;text-align:center}
+.unit .n{font-family:var(--f-display);font-weight:800;font-size:clamp(1.5rem,6.5vw,2.6rem);font-variant-numeric:tabular-nums;color:var(--pink-deep);display:block;line-height:1.1}
+.unit:first-child .n{color:var(--orange)}
+.unit .l{font-size:.8rem;color:var(--muted);font-weight:700}
+.milestone{margin:4px 0 0;font-family:var(--f-hand);font-size:1.45rem;color:var(--ink)}
+
+/* envelopes */
+.envs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:560px){.envs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.env{position:relative;aspect-ratio:4/3;max-width:100%;border:0;border-radius:14px;background:var(--surface);
+  box-shadow:var(--shadow);overflow:hidden;color:var(--ink);text-align:left;padding:0;transition:transform .2s}
+.env:hover{transform:translateY(-3px) rotate(-1deg)}
+.env::before{content:"";position:absolute;inset:0 0 auto;height:58%;background:var(--pink);clip-path:polygon(0 0,100% 0,50% 100%);opacity:.85}
+.env:nth-child(3n+2)::before{background:var(--grey)}
+.env:nth-child(3n)::before{background:var(--orange);opacity:.75}
+.env .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;
+  background:var(--pink-deep);display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.env .seal svg{width:16px;height:16px}
+.env .lbl{position:absolute;left:12px;right:12px;bottom:10px;font-weight:800;font-size:.95rem;line-height:1.2}
+.env .lbl small{display:block;font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+
+/* letter overlay */
+.overlay{position:fixed;inset:0;background:rgba(40,25,32,.45);display:grid;place-items:center;z-index:20;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.letter{background:var(--surface);max-width:440px;width:100%;border-radius:20px;padding:30px 26px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);
+  position:relative;animation:pop .35s cubic-bezier(.2,1.4,.4,1);
+  background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);background-position:0 18px}
+@keyframes pop{from{transform:translateY(30px) scale(.92);opacity:0}}
+.letter h3{margin:0 0 8px;font-family:var(--f-display);font-size:1rem;color:var(--pink-deep)}
+.letter p{font-family:var(--f-hand);font-size:1.6rem;line-height:34px;margin:0 0 14px}
+.letter .sign{text-align:right;color:var(--muted)}
+.lh{position:absolute;fill:var(--pink);pointer-events:none}
+.lh1{width:30px;left:-10px;top:-12px;transform:rotate(-18deg);fill:var(--pink-deep);animation:beat 1.6s ease-in-out infinite}
+.lh2{width:18px;left:22px;top:-18px;transform:rotate(12deg);fill:var(--orange)}
+.lh3{width:22px;right:-8px;bottom:-10px;transform:rotate(16deg)}
+.sh{width:20px;height:18px;fill:var(--pink-deep);vertical-align:-2px;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{scale:1}15%{scale:1.2}30%{scale:1}45%{scale:1.12}}
+.close{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:var(--pink-soft);color:var(--ink);font-size:1.2rem;line-height:1}
+
+/* reasons */
+.reason-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.reason{font-family:var(--f-hand);font-size:clamp(1.6rem,5vw,2.1rem);line-height:1.25;min-height:2.6em;margin:0;transition:opacity .2s}
+.reason.fade{opacity:0}
+.count{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:800;background:var(--ink);color:var(--bg);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pink{background:var(--pink-deep);color:#fff}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+
+/* invite */
+.invite{background:var(--pink-soft);border-radius:28px;padding:32px clamp(18px,4vw,36px);text-align:center;align-items:center}
+.invite h2{font-size:clamp(1.5rem,5.5vw,2.2rem)}
+.arena{position:relative;width:100%;height:150px}
+.arena .btn{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:1.1rem;padding:14px 30px}
+#yes{left:35%}
+#no{left:65%;background:var(--surface);color:var(--ink);border:2px solid var(--line);transition:left .25s,top .25s}
+#no:hover{transform:translate(-50%,-50%)}
+#yes:hover{transform:translate(-50%,-52%)}
+.yay{font-family:var(--f-hand);font-size:2rem;color:var(--pink-deep);margin:0}
+footer{text-align:center;color:var(--muted);font-family:var(--f-hand);font-size:1.4rem}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+canvas#snow{position:fixed;inset:0;pointer-events:none;z-index:45;width:100%;height:100%}
+
+/* lock screen */
+.lock{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;place-items:center;overflow:auto;
+  background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:26px 26px;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  transition:opacity .6s}
+.lock.out{opacity:0;pointer-events:none}
+.lock-card{max-width:360px;width:100%;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.lock-cat svg{width:150px;height:auto;display:block}
+.lock h1{font-size:clamp(2.2rem,10vw,3rem);font-weight:800}
+.lock h1 span{color:var(--orange)}
+.lock input{width:100%;font:inherit;font-size:1.15rem;padding:14px 20px;border-radius:999px;border:2px solid var(--line);
+  background:var(--surface);color:var(--ink);text-align:center;outline:none}
+.lock input:focus{border-color:var(--pink-deep)}
+.lock .btn{width:100%;padding:14px 22px;font-size:1.05rem}
+.hint{min-height:1.7em;font-family:var(--f-hand);font-size:1.5rem;color:var(--pink-deep);margin:0;line-height:1.2}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* scratch card */
+.scratch{position:relative;border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);border:1px solid var(--line)}
+.prize{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px;min-height:200px;gap:6px;font-family:var(--f-hand);font-size:1.7rem;line-height:1.2}
+.prize-big{font-family:var(--f-display);font-weight:800;font-size:clamp(1.6rem,6vw,2.4rem);color:var(--pink-deep)}
+#sc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .7s}
+#sc.done{opacity:0;pointer-events:none}
+#sc:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="lock" id="lock">
+  <form class="lock-card" id="lockf" autocomplete="off">
+    <div class="lock-cat" id="lockcat"></div>
+    <p class="eyebrow">Вход только для одного человека</p>
+    <h1>Кто ты<span>?</span></h1>
+    <label for="pw" class="sr">Твой ответ</label>
+    <input id="pw" type="text" placeholder="твой ответ" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+    <button class="btn pink" type="submit">Войти</button>
+    <p class="hint" id="hint" aria-live="polite"></p>
+  </form>
+</div>
+
+<main id="app" hidden>
+  <header class="hero">
+    <div>
+      <span class="hello">привет, солнце</span>
+      <h1>Яна<span class="dot">.</span></h1>
+      <p>Это маленький сайт только для тебя. Листай вниз, тут есть кое-что интересное.</p>
+    </div>
+    <button class="catbtn" id="cat" aria-label="Погладить котика">
+      <span class="bubble" id="bubble">мур</span>
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <path class="tail" d="M150 160 C190 150 195 105 172 92" fill="none" stroke="var(--ginger)" stroke-width="14" stroke-linecap="round"/>
+        <ellipse cx="100" cy="150" rx="58" ry="42" fill="var(--ginger)"/>
+        <ellipse cx="100" cy="160" rx="30" ry="24" fill="var(--surface)" opacity=".85"/>
+        <path d="M52 80 L58 30 L88 60 Z" fill="var(--ginger)"/>
+        <path d="M148 80 L142 30 L112 60 Z" fill="var(--ginger)"/>
+        <path d="M60 68 L63 44 L78 60 Z" fill="var(--pink)"/>
+        <path d="M140 68 L137 44 L122 60 Z" fill="var(--pink)"/>
+        <circle cx="100" cy="92" r="50" fill="var(--ginger)"/>
+        <g class="blink"><ellipse cx="80" cy="88" rx="6" ry="8" fill="var(--ink)"/><ellipse cx="120" cy="88" rx="6" ry="8" fill="var(--ink)"/></g>
+        <circle cx="66" cy="106" r="8" fill="var(--pink)" opacity=".7"/>
+        <circle cx="134" cy="106" r="8" fill="var(--pink)" opacity=".7"/>
+        <path d="M95 100 L105 100 L100 106 Z" fill="var(--pink-deep)"/>
+        <path d="M100 106 Q94 114 88 110 M100 106 Q106 114 112 110" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M40 98 L68 102 M40 110 L68 108 M160 98 L132 102 M160 110 L132 108" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>
+        <path d="M100 44 L100 60 M86 47 L90 60 M114 47 L110 60 M52 140 L66 146 M148 140 L134 146 M56 156 L70 158 M144 156 L130 158" fill="none" stroke="var(--ginger-dark)" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <section class="counter" aria-labelledby="c-h">
+    <p class="eyebrow" id="c-h">Мы вместе</p>
+    <p class="since">с <b>26 ноября 2026</b>, и счётчик не собирается останавливаться</p>
+    <div class="units">
+      <div class="unit"><span class="n" id="d">0</span><span class="l" id="dl">дней</span></div>
+      <div class="unit"><span class="n" id="h">00</span><span class="l">часов</span></div>
+      <div class="unit"><span class="n" id="m">00</span><span class="l">минут</span></div>
+      <div class="unit"><span class="n" id="s">00</span><span class="l">секунд</span></div>
+    </div>
+    <p class="milestone" id="ms"></p>
+  </section>
+
+  <section aria-labelledby="e-h">
+    <div>
+      <p class="eyebrow">Письма</p>
+      <h2 id="e-h">Открой, когда…</h2>
+    </div>
+    <div class="envs" id="envs"></div>
+  </section>
+
+  <section aria-labelledby="r-h">
+    <div>
+      <p class="eyebrow">Список бесконечный</p>
+      <h2 id="r-h">Почему именно ты</h2>
+    </div>
+    <div class="reason-card">
+      <p class="reason" id="reason" aria-live="polite">Нажми на кнопку и узнаешь.</p>
+      <div class="row">
+        <button class="btn pink" id="more">Ещё причину</button>
+        <span class="count" id="rc"></span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-h">
+    <div>
+      <p class="eyebrow">Сюрприз</p>
+      <h2 id="s-h">Сотри и посмотри</h2>
+    </div>
+    <div class="scratch">
+      <div class="prize"><span class="prize-big">Ты моя киса.</span><span>И да, я уже по тебе скучаю.</span></div>
+      <canvas id="sc" tabindex="0" aria-label="Скретч-слой: сотри пальцем или нажми Enter"></canvas>
+    </div>
+  </section>
+
+  <footer>сделано с любовью и парой котиков</footer>
+</main>
+<canvas id="snow"></canvas>
+<canvas id="fx"></canvas>
+
+<div class="overlay" id="ov" hidden>
+  <div class="letter" role="dialog" aria-modal="true" aria-labelledby="lt">
+    <button class="close" id="cl" aria-label="Закрыть письмо">×</button>
+    <svg class="lh lh1" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 C-6 9 3-4 12 4 C21-4 30 9 12 21Z"/></svg>
+    <svg class="lh lh2" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 C-6 9 3-4 12 4 C21-4 30 9 12 21Z"/></svg>
+    <svg class="lh lh3" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 C-6 9 3-4 12 4 C21-4 30 9 12 21Z"/></svg>
+    <h3 id="lt"></h3>
+    <p id="lx"></p>
+    <p class="sign">твой З. <svg class="sh" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 C-6 9 3-4 12 4 C21-4 30 9 12 21Z"/></svg></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ---- counter ---- */
+  var start=new Date(2026,10,26,0,0,0);
+  function plural(n,a,b,c){n=Math.abs(n)%100;var n1=n%10;if(n>10&&n<20)return c;if(n1>1&&n1<5)return b;if(n1==1)return a;return c}
+  var pad=function(x){return String(x).padStart(2,"0")};
+  function tick(){
+    var diff=Math.max(0,Date.now()-start.getTime());
+    var d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
+    document.getElementById("d").textContent=d;
+    document.getElementById("dl").textContent=plural(d,"день","дня","дней");
+    document.getElementById("h").textContent=pad(h);
+    document.getElementById("m").textContent=pad(m);
+    document.getElementById("s").textContent=pad(s);
+    var goals=[7,14,30,50,100,200,365,500,1000],next=goals.find(function(g){return g>d});
+    var ms=document.getElementById("ms");
+    if(next){var left=next-d;ms.textContent="до "+next+" "+plural(next,"дня","дней","дней")+" вместе осталось "+left+" "+plural(left,"день","дня","дней");}
+    else ms.textContent="больше тысячи дней. мы легенды";
+  }
+  tick();setInterval(tick,1000);
+
+  /* ---- cat ---- */
+  var mews=["мур","мяу","мррр","погладь ещё","мур-мур","ты лучшая"],mi=0,bt;
+  document.getElementById("cat").addEventListener("click",function(){
+    var b=document.getElementById("bubble");b.textContent=mews[mi++%mews.length];b.classList.add("on");
+    clearTimeout(bt);bt=setTimeout(function(){b.classList.remove("on")},1300);
+  });
+
+  /* ---- envelopes ---- */
+  var letters=[
+    ["тебе грустно","Если тебе грустно, просто помни, что ты не одна. Я рядом, даже если не знаю, чем помочь. Можешь просто обнять меня и ничего не говорить."],
+    ["ты скучаешь","Я тоже. Скорее всего, прямо сейчас я думаю о тебе. Звони, не стесняйся."],
+    ["ты злишься на меня","Если я тебя расстроил, давай просто поговорим, когда немного остынем. Мне важно, чтобы между нами всё было хорошо. Я люблю тебя, даже когда ты злишься на меня."],
+    ["не спится","Представь, что рядом спит тёплый мурчащий кот. Закрывай глазки. Спокойной ночи, Ян."],
+    ["нужна поддержка","Ты справишься. Ты сильнее, чем думаешь, а я в тебя верю больше всех."],
+    ["хочется улыбнуться","Факт: где-то прямо сейчас котик пытается влезть в слишком маленькую коробку. И у него получается. Как у тебя всё получится."]
+  ];
+  var envs=document.getElementById("envs");
+  var seal='<svg viewBox="0 0 24 24"><g fill="#fff"><ellipse cx="12" cy="15.5" rx="4.6" ry="3.8"/><circle cx="6.3" cy="10.5" r="2"/><circle cx="9.8" cy="7" r="2"/><circle cx="14.2" cy="7" r="2"/><circle cx="17.7" cy="10.5" r="2"/></g></svg>';
+  letters.forEach(function(l,i){
+    var b=document.createElement("button");b.className="env";b.id="env"+i;
+    b.innerHTML='<span class="seal">'+seal+'</span><span class="lbl"><small>открой, когда</small>'+l[0]+'</span>';
+    b.addEventListener("click",function(){openL(i,b)});envs.appendChild(b);
+  });
+  var ov=document.getElementById("ov"),last;
+  function openL(i,b){last=b;document.getElementById("lt").textContent="Когда "+letters[i][0];
+    document.getElementById("lx").textContent=letters[i][1];ov.hidden=false;document.getElementById("cl").focus();}
+  function closeL(){ov.hidden=true;if(last)last.focus();}
+  document.getElementById("cl").addEventListener("click",closeL);
+  ov.addEventListener("click",function(e){if(e.target===ov)closeL()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!ov.hidden)closeL()});
+
+  /* ---- reasons ---- */
+  var reasons=[
+    "Потому что рядом с тобой мне спокойно и хорошо одновременно.",
+    "Потому что ты красивая, и это вообще нечестно по отношению к остальным.",
+    "Потому что ты обожаешь котов, а значит, у тебя отличный вкус. Поэтому ты и со мной.",
+    "Потому что твой смех заразнее любого мема.",
+    "Потому что с тобой можно и поболтать обо всём, и просто помолчать.",
+    "Потому что ты делаешь мои дни лучше. Проверено уже несколько раз.",
+    "Потому что ты умеешь быть нежной и при этом не давать себя в обиду.",
+    "Потому что рядом с тобой хочется становиться лучше.",
+    "Потому что с тобой самый обычный вечер становится любимым.",
+    "Потому что я улыбаюсь, когда вижу твоё сообщение. Даже если там просто «ок».",
+    "Потому что ты моя. А это лучшая причина из всех."
+  ];
+  var ri=-1,rEl=document.getElementById("reason"),rc=document.getElementById("rc");
+  document.getElementById("more").addEventListener("click",function(){
+    ri=(ri+1)%reasons.length;rEl.classList.add("fade");
+    setTimeout(function(){rEl.textContent=reasons[ri];rEl.classList.remove("fade");rc.textContent=(ri+1)+" из "+reasons.length+"… пока что";},180);
+  });
+
+  /* (date invite removed for now) */
+  if(false){var no,arena,tries=0;
+  var noTexts=["Нет","Точно?","Подумай ещё","Ну Ян","Не выйдет","Кнопка сломалась"];
+  function flee(e){
+    if(e&&e.cancelable)e.preventDefault();
+    tries++;no.textContent=noTexts[Math.min(tries,noTexts.length-1)];
+    var x=10+Math.random()*80,y=20+Math.random()*60;
+    if(Math.abs(x-35)<18)x=x<35?Math.max(10,x-25):Math.min(90,x+25);
+    no.style.left=x+"%";no.style.top=y+"%";
+  }
+  no.addEventListener("pointerenter",flee);
+  no.addEventListener("touchstart",flee,{passive:false});
+  no.addEventListener("click",flee);
+  no.addEventListener("focus",flee);
+  }
+
+  var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tok(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+
+  /* ---- lock screen ---- */
+  var lock=document.getElementById("lock"),app=document.getElementById("app");
+  document.getElementById("lockcat").innerHTML=document.querySelector(".catbtn svg").outerHTML;
+  function reveal(first){
+    app.hidden=false;initScratch();
+    if(first){lock.classList.add("out");setTimeout(function(){lock.hidden=true},650);setTimeout(burst,200);}
+    else lock.hidden=true;
+  }
+  try{if(localStorage.getItem("yana-ok")==="1")reveal(false)}catch(e){}
+  var hints=["Не-а. Подсказка: мяу","Ещё подсказка: так тебя называю я","Начинается на «К» и мурчит"],wrong=0;
+  document.getElementById("lockf").addEventListener("submit",function(e){
+    e.preventDefault();
+    var inp=document.getElementById("pw");
+    var v=inp.value.toLowerCase().replace(/ё/g,"е").replace(/[^a-zа-я]/g,"");
+    if(v.indexOf("кис")>-1||v.indexOf("kis")>-1){
+      try{localStorage.setItem("yana-ok","1")}catch(e){}
+      document.getElementById("hint").textContent="Привет, киса";
+      reveal(true);return;
+    }
+    document.getElementById("hint").textContent=hints[Math.min(wrong++,hints.length-1)];
+    var card=document.getElementById("lockf");card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
+    inp.select();
+  });
+
+  /* ---- snow: flakes & hearts ---- */
+  (function(){
+    if(reduced)return;
+    var c=document.getElementById("snow"),x=c.getContext("2d"),W,H,F=[];
+    var cols=[tok("--pink"),tok("--orange"),tok("--pink-deep"),tok("--grey")];
+    function size(){var d=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+    size();addEventListener("resize",size);
+    var N=Math.min(46,Math.round(innerWidth/11));
+    for(var i=0;i<N;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*4+2.5,vy:Math.random()*.6+.35,ph:Math.random()*6,
+      h:Math.random()<.3,c:cols[i%cols.length],a:Math.random()*.4+.45});
+    (function loop(t){
+      x.clearRect(0,0,W,H);
+      F.forEach(function(f){
+        f.y+=f.vy;f.ph+=.012;var fx=f.x+Math.sin(f.ph)*14;
+        if(f.y>H+10){f.y=-10;f.x=Math.random()*W}
+        x.globalAlpha=f.a;x.fillStyle=f.c;x.beginPath();
+        if(f.h){var s=f.r/6;x.save();x.translate(fx,f.y);x.moveTo(0,3*s);x.bezierCurveTo(-10*s,-4*s,-4*s,-12*s,0,-5*s);x.bezierCurveTo(4*s,-12*s,10*s,-4*s,0,3*s);x.fill();x.restore()}
+        else{x.arc(fx,f.y,f.r*.6,0,7);x.fill()}
+      });
+      x.globalAlpha=1;requestAnimationFrame(loop);
+    })();
+  })();
+
+  /* ---- scratch card ---- */
+  var scInit=false;
+  function initScratch(){
+    if(scInit)return;scInit=true;
+    var c=document.getElementById("sc"),x=c.getContext("2d"),done=false,down=false,last=null,moves=0;
+    var r=c.getBoundingClientRect(),d=window.devicePixelRatio||1,w=r.width,h=r.height;
+    c.width=w*d;c.height=h*d;x.scale(d,d);
+    function paint(){
+      x.globalCompositeOperation="source-over";
+      var g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,tok("--grey"));g.addColorStop(1,tok("--pink"));
+      x.fillStyle=g;x.fillRect(0,0,w,h);
+      x.fillStyle="rgba(255,255,255,.22)";
+      for(var i=0;i<16;i++){var px=(i*97)%w,py=(i*53+20)%h,s=1.4;
+        x.beginPath();x.ellipse(px,py+3*s,5*s,4*s,0,0,7);x.fill();
+        [[-5,-3],[-2,-7],[2,-7],[5,-3]].forEach(function(q){x.beginPath();x.arc(px+q[0]*s,py+q[1]*s,2*s,0,7);x.fill()});}
+      x.fillStyle="#fff";x.textAlign="center";x.font="700 34px Caveat, 'Comic Sans MS', cursive";
+      x.fillText("сотри пальцем",w/2,h/2+10);
+      x.globalCompositeOperation="destination-out";x.lineCap="round";x.lineJoin="round";x.lineWidth=42;
+    }
+    paint();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(!moves)paint()});
+    function pos(e){var b=c.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}}
+    function finish(){if(done)return;done=true;c.classList.add("done");burst()}
+    function check(){
+      var data=x.getImageData(0,0,c.width,c.height).data,clear=0,tot=0;
+      for(var i=3;i<data.length;i+=4*40){tot++;if(data[i]===0)clear++}
+      if(clear/tot>.5)finish();
+    }
+    c.addEventListener("pointerdown",function(e){down=true;last=pos(e);try{c.setPointerCapture(e.pointerId)}catch(_){}
+      x.beginPath();x.arc(last.x,last.y,21,0,7);x.fill();});
+    c.addEventListener("pointermove",function(e){if(!down||done)return;var p=pos(e);
+      x.beginPath();x.moveTo(last.x,last.y);x.lineTo(p.x,p.y);x.stroke();last=p;if(++moves%8===0)check();});
+    function up(){if(down){down=false;check()}}
+    c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+    c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();finish()}});
+  }
+
+  /* ---- confetti: hearts & paws ---- */
+  function burst(){
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    var c=document.getElementById("fx"),x=c.getContext("2d"),dpr=window.devicePixelRatio||1;
+    c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.scale(dpr,dpr);
+    var css=getComputedStyle(document.documentElement);
+    var cols=[css.getPropertyValue("--pink").trim(),css.getPropertyValue("--pink-deep").trim(),css.getPropertyValue("--orange").trim(),css.getPropertyValue("--grey").trim()];
+    var P=[];for(var i=0;i<120;i++)P.push({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*12,vy:-Math.random()*14-4,r:Math.random()*6+6,
+      c:cols[i%4],t:i%2,a:Math.random()*6,va:(Math.random()-.5)*.2});
+    var f=0;
+    function heart(p){x.beginPath();var s=p.r/10;x.moveTo(0,3*s);x.bezierCurveTo(-10*s,-4*s,-4*s,-12*s,0,-5*s);x.bezierCurveTo(4*s,-12*s,10*s,-4*s,0,3*s);x.fill()}
+    function paw(p){var s=p.r/10;x.beginPath();x.ellipse(0,3*s,5*s,4*s,0,0,7);x.fill();[[-5,-3],[-2,-7],[2,-7],[5,-3]].forEach(function(q){x.beginPath();x.arc(q[0]*s,q[1]*s,2*s,0,7);x.fill()})}
+    (function loop(){x.clearRect(0,0,innerWidth,innerHeight);
+      P.forEach(function(p){p.vy+=.3;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;p.t?heart(p):paw(p);x.restore()});
+      if(++f<180)requestAnimationFrame(loop);else x.clearRect(0,0,innerWidth,innerHeight);})();
+  }
+})();
+</script>
+
+</body>
+</html>
